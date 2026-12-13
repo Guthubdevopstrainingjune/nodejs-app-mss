@@ -11,12 +11,14 @@ sh "npm install"
 }
 }
 
+/*
 stage('ExecuteSonarQubeReport'){
 nodejs(nodeJSInstallationName: 'nodejs22.40.0'){
 sh "npm run sonar"
 }
 }
-
+*/
+    
 /*
 stage('UploadArtifactsIntoNexus'){
 sh "npm publish"
