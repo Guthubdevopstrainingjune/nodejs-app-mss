@@ -85,9 +85,9 @@ app.get('/redirect', function(req, res) {
     });
     
  
-    app.listen(app.get('port'), function() {
-        console.log("Node JS app is running at http://localhost:" + app.get('port') +"/mithuntechnologies");
-      })
+    app.listen(9981, '0.0.0.0', () => {
+    console.log('Application running on port 9981');
+});
     
 
 
