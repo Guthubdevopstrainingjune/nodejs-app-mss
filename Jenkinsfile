@@ -35,7 +35,26 @@ stage('PushToDockerHub') {
             docker logout
         '''
     }
-}    
+}
+
+stage('DeployToServer') {
+    sshagent(credentials: ['deploy-server-ssh']) {
+        sh """
+            ssh -o StrictHostKeyChecking=yes \
+                ubuntu@172.31.15.76 \
+                '
+                docker pull ${DOCKER_USER}/requestdocker:${BUILD_NUMBER} &&
+                (docker rm -f nodejs-app || true) &&
+                docker run -d \
+                    --name nodejs-app \
+                    --restart unless-stopped \
+                    -p 9981:9981 \
+                    ${DOCKER_USER}/requestdocker:${BUILD_NUMBER}
+                '
+        """
+    }
+}
+    
 /*
 stage('ExecuteSonarQubeReport'){
 nodejs(nodeJSInstallationName: 'nodejs22.40.0'){
