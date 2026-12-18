@@ -71,6 +71,31 @@ stage('DeployToServer') {
     }
 }
 
+
+stage('VerifyDeployment') {
+    sshagent(credentials: ['deploy-server-ssh']) {
+        sh '''
+            echo "Checking application health..."
+
+            ssh -o StrictHostKeyChecking=yes \
+                ubuntu@172.31.15.76 '
+                    for i in $(seq 1 10); do
+                        if curl -fsS http://localhost:9981/ >/dev/null; then
+                            echo "Application is healthy!"
+                            exit 0
+                        fi
+
+                        echo "Application not ready. Retrying..."
+                        sleep 5
+                    done
+
+                    echo "Health check failed!"
+                    exit 1
+                '
+        '''
+    }
+}
+
     
 /*
 stage('ExecuteSonarQubeReport'){
