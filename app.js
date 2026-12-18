@@ -90,7 +90,7 @@ app.get('/redirect', function(req, res) {
 });
 
 app.get('/', (req, res) => {
-    res.send('Automatic CI/CD deployment triggered by GitHub Webhook!');
+    res.send(''Doom is here, Doom is no man's second choice.'');
 });
     
 
