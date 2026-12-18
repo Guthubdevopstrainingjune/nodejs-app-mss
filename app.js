@@ -90,7 +90,7 @@ app.get('/redirect', function(req, res) {
 });
 
 app.get('/', (req, res) => {
-    res.send(''Doom is here, Doom is no man's second choice.'');
+    res.send('Doom is here, Doom is no mans second choice.');
 });
     
 
