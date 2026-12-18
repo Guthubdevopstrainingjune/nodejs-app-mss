@@ -37,22 +37,40 @@ stage('PushToDockerHub') {
     }
 }
 
-stage('TestSSH') {
-    sshagent(credentials: ['deploy-server-ssh']) {
-        sh '''
-            echo "Checking SSH agent..."
 
-            ssh-add -l
+stage('DeployToServer') {
+    withCredentials([
+        usernamePassword(
+            credentialsId: 'dockerhub-creds',
+            usernameVariable: 'DOCKER_USER',
+            passwordVariable: 'DOCKER_TOKEN'
+        )
+    ]) {
+        sshagent(credentials: ['deploy-server-ssh']) {
+            sh '''
+                set -e
 
-            echo "Testing deployment server connection..."
+                IMAGE="$DOCKER_USER/requestdocker:$BUILD_NUMBER"
 
-            ssh -vvv \
-                -o StrictHostKeyChecking=yes \
-                ubuntu@172.31.15.76 \
-                "whoami"
-        '''
+                echo "Deploying image: $IMAGE"
+
+                printf '%s' "$DOCKER_TOKEN" | ssh \
+                    -o StrictHostKeyChecking=yes \
+                    ubuntu@172.31.15.76 \
+                    "docker login -u '$DOCKER_USER' --password-stdin &&
+                     docker pull '$IMAGE' &&
+                     (docker rm -f nodejs-app || true) &&
+                     docker run -d \
+                        --name nodejs-app \
+                        --restart unless-stopped \
+                        -p 9981:9981 \
+                        '$IMAGE' &&
+                     docker logout"
+            '''
+        }
     }
 }
+
     
 /*
 stage('ExecuteSonarQubeReport'){
