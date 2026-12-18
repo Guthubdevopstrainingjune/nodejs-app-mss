@@ -90,7 +90,7 @@ app.get('/redirect', function(req, res) {
 });
 
 app.get('/', (req, res) => {
-    res.send('Node.js application deployed successfully using Jenkins CI/CD!');
+    res.send('Automatic CI/CD deployment triggered by GitHub Webhook!');
 });
     
 
