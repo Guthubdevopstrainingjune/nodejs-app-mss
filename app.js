@@ -88,6 +88,10 @@ app.get('/redirect', function(req, res) {
     app.listen(9981, '0.0.0.0', () => {
     console.log('Application running on port 9981');
 });
+
+app.get('/', (req, res) => {
+    res.send('Node.js application deployed successfully using Jenkins CI/CD!');
+});
     
 
 
